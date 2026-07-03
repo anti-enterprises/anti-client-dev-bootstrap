@@ -1,4 +1,5 @@
-$RepoRoot = Split-Path -Parent $PSScriptRoot
+$TestFile = if ($PSCommandPath) { $PSCommandPath } else { $MyInvocation.MyCommand.Path }
+$RepoRoot = Split-Path -Parent (Split-Path -Parent $TestFile)
 
 Describe "anti-client-dev-bootstrap Windows setup" {
     It "manifest contains required Windows package IDs" {
