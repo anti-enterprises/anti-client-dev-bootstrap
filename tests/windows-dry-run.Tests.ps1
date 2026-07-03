@@ -1,5 +1,11 @@
-$TestFile = if ($PSCommandPath) { $PSCommandPath } else { $MyInvocation.MyCommand.Path }
-$RepoRoot = Split-Path -Parent (Split-Path -Parent $TestFile)
+$RepoRootCandidates = @($env:GITHUB_WORKSPACE, (Get-Location).Path)
+$RepoRoot = $RepoRootCandidates |
+    Where-Object { $_ -and (Test-Path (Join-Path $_ "setup/windows.ps1")) } |
+    Select-Object -First 1
+
+if (-not $RepoRoot) {
+    throw "Could not resolve repository root for Windows dry-run tests"
+}
 
 Describe "anti-client-dev-bootstrap Windows setup" {
     It "manifest contains required Windows package IDs" {
