@@ -1,0 +1,6 @@
+[tools]
+node = "22"
+python = "3.12"
+
+# pnpm is enabled through Corepack after Node is installed.
+# uv is installed by the OS package manager or official standalone installer.

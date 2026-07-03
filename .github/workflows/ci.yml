@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  macos:
+    name: macOS dry-run tests
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install test dependencies
+        run: brew install bats-core jq
+      - name: Shell syntax
+        run: bash -n setup/mac.sh
+      - name: Bats tests
+        run: bats tests/mac-dry-run.bats
+
+  windows:
+    name: Windows dry-run tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Pester
+        shell: pwsh
+        run: |
+          if (-not (Get-Module -ListAvailable Pester | Where-Object { $_.Version.Major -ge 5 })) {
+            Install-Module Pester -Scope CurrentUser -Force -SkipPublisherCheck
+          }
+      - name: PowerShell syntax
+        shell: pwsh
+        run: |
+          [scriptblock]::Create((Get-Content -Raw setup/windows.ps1)) | Out-Null
+      - name: Pester tests
+        shell: pwsh
+        run: Invoke-Pester -Path tests/windows-dry-run.Tests.ps1 -CI

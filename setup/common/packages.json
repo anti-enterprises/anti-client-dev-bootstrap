@@ -1,0 +1,137 @@
+{
+  "$schema": "https://anti.enterprises/schemas/anti-client-dev-bootstrap-packages.schema.json",
+  "name": "anti-client-dev-bootstrap",
+  "lastVerified": "2026-07-03",
+  "macos": {
+    "formulae": [
+      { "id": "git", "command": "git" },
+      { "id": "gh", "command": "gh" },
+      { "id": "jq", "command": "jq" },
+      { "id": "ripgrep", "command": "rg" },
+      { "id": "fd", "command": "fd" },
+      { "id": "fzf", "command": "fzf" },
+      { "id": "bat", "command": "bat" },
+      { "id": "zoxide", "command": "zoxide" },
+      { "id": "wget", "command": "wget" },
+      { "id": "curl", "command": "curl" },
+      { "id": "make", "command": "make" },
+      { "id": "openssl@3", "command": "openssl" },
+      { "id": "mise", "command": "mise" },
+      { "id": "uv", "command": "uv" }
+    ],
+    "casks": [
+      {
+        "id": "visual-studio-code",
+        "command": "code",
+        "appPath": "/Applications/Visual Studio Code.app"
+      },
+      {
+        "id": "docker",
+        "command": "docker",
+        "appPath": "/Applications/Docker.app",
+        "group": "docker"
+      },
+      {
+        "id": "google-chrome",
+        "command": "",
+        "appPath": "/Applications/Google Chrome.app"
+      }
+    ]
+  },
+  "windows": {
+    "winget": [
+      {
+        "id": "Git.Git",
+        "name": "Git",
+        "command": "git"
+      },
+      {
+        "id": "GitHub.cli",
+        "name": "GitHub CLI",
+        "command": "gh"
+      },
+      {
+        "id": "Microsoft.VisualStudioCode",
+        "name": "Visual Studio Code",
+        "command": "code"
+      },
+      {
+        "id": "Docker.DockerDesktop",
+        "name": "Docker Desktop",
+        "command": "docker",
+        "group": "docker"
+      },
+      {
+        "id": "Microsoft.PowerShell",
+        "name": "PowerShell 7",
+        "command": "pwsh"
+      },
+      {
+        "id": "Microsoft.WindowsTerminal",
+        "name": "Windows Terminal",
+        "command": "wt"
+      },
+      {
+        "id": "jdx.mise",
+        "name": "mise",
+        "command": "mise"
+      },
+      {
+        "id": "astral-sh.uv",
+        "name": "uv",
+        "command": "uv"
+      },
+      {
+        "id": "Google.Chrome",
+        "name": "Google Chrome",
+        "path": "%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe"
+      },
+      {
+        "id": "Microsoft.VisualStudio.2022.BuildTools",
+        "name": "Visual Studio Build Tools",
+        "path": "%ProgramFiles(x86)%\\Microsoft Visual Studio\\Installer\\vswhere.exe"
+      }
+    ]
+  },
+  "aiTools": {
+    "claude": {
+      "command": "claude",
+      "macosInstall": "curl -fsSL https://claude.ai/install.sh | bash",
+      "windowsInstall": "irm https://claude.ai/install.ps1 | iex",
+      "verify": "claude --version",
+      "docs": "https://code.claude.com/docs/en/setup"
+    },
+    "codex": {
+      "command": "codex",
+      "macosInstall": "curl -fsSL https://chatgpt.com/codex/install.sh | sh",
+      "windowsInstall": "powershell -ExecutionPolicy ByPass -c \"irm https://chatgpt.com/codex/install.ps1 | iex\"",
+      "verify": "codex --version",
+      "docs": "https://developers.openai.com/codex/cli"
+    }
+  },
+  "verify": {
+    "baselineCommands": [
+      "git",
+      "gh",
+      "jq",
+      "rg",
+      "fd",
+      "fzf",
+      "bat",
+      "zoxide",
+      "wget",
+      "curl",
+      "make",
+      "openssl",
+      "mise",
+      "uv",
+      "code",
+      "docker",
+      "node",
+      "pnpm",
+      "python",
+      "claude",
+      "codex"
+    ]
+  }
+}
